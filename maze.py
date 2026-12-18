@@ -28,9 +28,12 @@ def is_wall(x, y):
     return MAZE[y][x] == "#"
 
 
-def show():
-    """迷路を画面に表示する"""
-    for row in MAZE:
+def show(player=None):
+    """迷路を画面に表示する。player=(x, y) を渡すとその位置に "@" を表示"""
+    for y, row in enumerate(MAZE):
+        if player is not None and player[1] == y:
+            x = player[0]
+            row = row[:x] + "@" + row[x + 1:]
         print(row)
 
 
