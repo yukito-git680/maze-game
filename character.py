@@ -1,6 +1,6 @@
 # キャラクターの位置と移動
 
-import maze
+import maze as maze_module
 
 # キー → (x方向, y方向)
 MOVES = {
@@ -12,9 +12,10 @@ MOVES = {
 
 
 class Character:
-    def __init__(self):
-        # スタート地点から始める
-        self.x, self.y = maze.find("S")
+    def __init__(self, maze):
+        # 遊ぶ迷路と、そのスタート地点
+        self.maze = maze
+        self.x, self.y = maze_module.find(maze, "S")
         # 歩数（実際に動けたときだけ数える）
         self.steps = 0
 
@@ -24,7 +25,7 @@ class Character:
             return False
         dx, dy = MOVES[key]
         nx, ny = self.x + dx, self.y + dy
-        if maze.is_wall(nx, ny):
+        if maze_module.is_wall(self.maze, nx, ny):
             return False
         self.x, self.y = nx, ny
         self.steps += 1
@@ -32,4 +33,4 @@ class Character:
 
     def is_goal(self):
         """ゴールに着いたかどうか"""
-        return (self.x, self.y) == maze.find("G")
+        return (self.x, self.y) == maze_module.find(self.maze, "G")
