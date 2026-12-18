@@ -20,11 +20,23 @@ def play_stage(number, stage_maze):
             return player.steps
 
 
+# ランダムモードで作る迷路の大きさ（幅, 高さ）。だんだん大きくなる
+RANDOM_SIZES = [(11, 9), (15, 11), (21, 13)]
+
 print("迷路ゲーム")
 input("Enterキーでスタート")
 
+mode = ""
+while mode not in ("1", "2"):
+    mode = input("1: ステージモード  2: ランダム迷路モード  どちらにしますか？: ").strip()
+
+if mode == "1":
+    stages = maze.MAZES
+else:
+    stages = [maze.generate(w, h) for w, h in RANDOM_SIZES]
+
 total = 0
-for number, stage_maze in enumerate(maze.MAZES, 1):
+for number, stage_maze in enumerate(stages, 1):
     steps = play_stage(number, stage_maze)
     if steps is None:
         print("ゲームを終了します")
